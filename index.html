@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AntiBark</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>AntiBark</h1>
+
+    <div id="indicator" class="indicator off"></div>
+    <p id="status" class="status">Tap Start to begin</p>
+
+    <button id="toggle" class="toggle-btn start">Start Listening</button>
+
+    <div class="control">
+      <label for="ml-threshold">ML confidence threshold <span id="ml-threshold-val">30%</span></label>
+      <input type="range" id="ml-threshold" min="5" max="95" step="5" value="30">
+    </div>
+
+    <div class="control">
+      <label for="heuristic-snr">Heuristic SNR threshold <span id="heuristic-snr-val">6x</span></label>
+      <input type="range" id="heuristic-snr" min="2" max="20" step="1" value="6">
+    </div>
+
+    <div class="control">
+      <label for="heuristic-bark-ratio">Heuristic bark-band ratio <span id="heuristic-bark-ratio-val">15%</span></label>
+      <input type="range" id="heuristic-bark-ratio" min="5" max="50" step="5" value="15">
+    </div>
+
+    <div class="control">
+      <label for="frequency">Deterrent frequency <span id="frequency-val">18,000 Hz</span></label>
+      <input type="range" id="frequency" min="15000" max="22000" step="500" value="18000">
+    </div>
+
+    <div class="control">
+      <label for="duration">Deterrent duration <span id="duration-val">5.0s</span></label>
+      <input type="range" id="duration" min="500" max="15000" step="500" value="5000">
+    </div>
+
+    <div class="control">
+      <label for="cooldown">Cooldown <span id="cooldown-val">2.0s</span></label>
+      <input type="range" id="cooldown" min="500" max="10000" step="500" value="2000">
+    </div>
+
+    <div class="stats">
+      <p>Barks detected: <span id="bark-count">0</span></p>
+      <p>Last bark: <span id="last-bark">—</span></p>
+      <p>Confidence: <span id="confidence">—</span></p>
+    </div>
+
+    <details class="debug-panel">
+      <summary>Debug info</summary>
+      <pre id="debug-output"></pre>
+    </details>
+
+    <p class="note">Make sure your device volume is up and speakers are not muted.</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

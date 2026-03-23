@@ -1,0 +1,181 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  text-align: center;
+  padding: 2rem;
+  max-width: 24rem;
+  width: 100%;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+/* Indicator circle */
+.indicator {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  transition: background-color 0.3s;
+}
+
+.indicator.off {
+  background: #666;
+}
+
+.indicator.calibrating {
+  background: #6366f1;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.indicator.listening {
+  background: #22c55e;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.indicator.bark {
+  background: #ef4444;
+  animation: flash 0.3s linear 3;
+}
+
+.indicator.cooldown {
+  background: #f59e0b;
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.95); }
+}
+
+@keyframes flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Status text */
+.status {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  min-height: 1.5rem;
+}
+
+/* Toggle button */
+.toggle-btn {
+  font-size: 1.1rem;
+  padding: 0.75rem 2.5rem;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+  margin-bottom: 2rem;
+}
+
+.toggle-btn.start {
+  background: #22c55e;
+  color: #fff;
+}
+
+.toggle-btn.stop {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* Sensitivity slider */
+.control {
+  margin-bottom: 1.2rem;
+}
+
+.control label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: #aaa;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #333;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: #22c55e;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: #22c55e;
+  border: none;
+  cursor: pointer;
+}
+
+/* Stats */
+.stats {
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  color: #aaa;
+  line-height: 1.8;
+}
+
+.note {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* Debug panel */
+.debug-panel {
+  margin-top: 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.debug-panel summary {
+  cursor: pointer;
+  text-align: center;
+  color: #666;
+}
+
+.debug-panel pre {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #111;
+  border-radius: 0.3rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.5;
+  max-height: 10rem;
+  overflow-y: auto;
+}
